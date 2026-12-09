@@ -8,6 +8,18 @@ network, no randomness: repeated runs produce identical bytes.
 """
 
 import os
+import sys
+
+# Line choice: a directional call is only sharp if it can be proven wrong,
+# so the entry pairs a concrete catalyst ($1,510 rejection, Fed dots) with
+# an explicit invalidation level ($1,540 close) instead of vague sentiment.
+MAX_CALL_CHARS = 240
+
+
+def validate_call(call: str) -> None:
+    """Exit non-zero if the call breaks the field's length cap."""
+    if not 1 <= len(call) <= MAX_CALL_CHARS:
+        sys.exit(f"call must be 1-{MAX_CALL_CHARS} characters, got {len(call)}")
 
 DIRECTION = "Short"
 CATALYST = "the Fed's hawkish dots \u2014 two more hikes signalled for 2027"
@@ -22,8 +34,7 @@ def build_call() -> str:
 
 def main() -> None:
     call = build_call()
-    if not 1 <= len(call) <= 240:
-        raise ValueError(f"call must be 1-240 characters, got {len(call)}")
+    validate_call(call)
     if call.count(".") != 2:
         raise ValueError("call must be exactly two sentences")
     os.makedirs("/output", exist_ok=True)
